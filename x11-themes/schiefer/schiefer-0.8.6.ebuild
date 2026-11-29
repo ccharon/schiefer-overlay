@@ -14,7 +14,7 @@ LICENSE="GPL-2+"
 SLOT="0"
 KEYWORDS="amd64 arm64"
 RESTRICT="test"
-IUSE="+backdrop +dock +icons +kde +plymouth +themes"
+IUSE="+backdrop +dock +kde +plymouth +themes"
 REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 
 # schiefer-config calls kreadconfig6/kwriteconfig6, qdbus6 and plasma-apply-*
@@ -25,7 +25,6 @@ RDEPEND="
 	kde-plasma/plasma-workspace:6
 	backdrop? ( ~x11-themes/schiefer-backdrop-${PV} )
 	dock? ( ~x11-themes/schiefer-dock-${PV} )
-	icons? ( ~x11-themes/schiefer-icons-${PV} )
 	kde? ( ~x11-themes/schiefer-kde-${PV} )
 	plymouth? ( ~x11-themes/schiefer-plymouth-${PV} )
 	themes? ( ~x11-themes/schiefer-themes-${PV} )
@@ -60,11 +59,16 @@ src_install() {
 	doins greeter/schiefer-lockscreen.sh
 
 	python_doscript tools/schiefer-config
+	# Motif color formula, used by schiefer-config for the exact GTK colors
+	python_domodule common/schiefercolors.py
+	# appends the exact GTK colors after kde-gtk-config rewrote colors.css at login
+	insinto /etc/xdg/autostart
+	doins tools/schiefer-gtk-colors.desktop
 }
 
 pkg_postinst() {
 	elog "Everything at once: System Settings > Global Theme > Schiefer"
-	elog "(sets colors, Plasma style, icons, application style, window decoration and wallpaper)."
+	elog "(sets colors, Plasma style, application style, window decoration and wallpaper)."
 	elog "Select the GTK theme separately: Application Style > GTK Theme > Schiefer"
 	elog
 	elog "Toggle single Motif features and switch palettes:"
@@ -76,4 +80,5 @@ pkg_postinst() {
 	elog "Login (SDDM, all users):   System Settings > Login Screen (SDDM) > Schiefer"
 	elog "  or /etc/sddm.conf.d/...: [Theme] Current=schiefer"
 	elog "Palette of login and boot screen: sudo schiefer-config system-palette broica"
+	elog "Backdrop of the login screen:     sudo schiefer-config system-backdrop 3   (or '#7fa39a')"
 }
