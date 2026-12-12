@@ -16,17 +16,18 @@ RESTRICT="test"
 
 # QML package with one shader (compiled by qsb at build time); libplasma only for the CMake macros
 DEPEND="
+	>=dev-qt/qtbase-6.11:6
 	kde-frameworks/ki18n:6
 	kde-plasma/libplasma:6
 "
 RDEPEND="
-	dev-qt/qtdeclarative:6
+	>=dev-qt/qtdeclarative-6.11:6
 	kde-frameworks/kdeclarative:6
 	kde-frameworks/kirigami:6
 	kde-plasma/plasma-workspace:6
 "
 BDEPEND="
-	dev-qt/qtshadertools:6
+	>=dev-qt/qtshadertools-6.11:6
 	kde-frameworks/extra-cmake-modules:0
 	sys-devel/gettext
 "

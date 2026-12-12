@@ -3,7 +3,7 @@
 EAPI=8
 
 PYTHON_COMPAT=( python3_{11..14} )
-inherit python-any-r1
+inherit multiprocessing python-any-r1
 
 DESCRIPTION="Schiefer: color schemes, Plasma style, GTK theme, cursors, window switcher, wallpaper, Konsole colors, mc skin and kmscon palettes in Motif/CDE style"
 SRC_URI="https://github.com/ccharon/kde-schiefer-theme/releases/download/v${PV}/schiefer-${PV}.tar.xz"
@@ -16,7 +16,11 @@ KEYWORDS="amd64 arm64"
 RESTRICT="test"
 
 # The GTK theme imports Breeze GTK and only overrides the drawing
-RDEPEND="kde-plasma/breeze-gtk"
+# breeze: the cursor theme inherits breeze_cursors
+RDEPEND="
+	kde-plasma/breeze
+	kde-plasma/breeze-gtk
+"
 BDEPEND="
 	${PYTHON_DEPS}
 	$(python_gen_any_dep 'dev-python/pillow[${PYTHON_USEDEP}]')
@@ -31,7 +35,7 @@ src_compile() {
 	rm -f "${WORKDIR}/plasma/schiefer/.schiefer-generated" || die
 	"${EPYTHON}" wallpaper/make_wallpaper_package.py "${WORKDIR}/wallpaper/Schiefer" || die
 	# cursors (pure Python): XCursor 24-96 px + SVG for Wayland; --check verifies the result
-	"${EPYTHON}" cursors/make_cursors.py --out "${WORKDIR}/cursors" --check || die
+	"${EPYTHON}" cursors/make_cursors.py --out "${WORKDIR}/cursors" --check -j "$(makeopts_jobs)" || die
 }
 
 src_install() {

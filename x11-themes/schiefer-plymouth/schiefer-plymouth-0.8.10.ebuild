@@ -13,7 +13,11 @@ KEYWORDS="amd64 arm64"
 RESTRICT="test"
 
 # the images are generated in the source tree (make_plymouth.py), nothing to build
-RDEPEND="sys-boot/plymouth"
+# the dracut module puts the generated script and images into the initramfs
+RDEPEND="
+	sys-boot/plymouth
+	sys-kernel/dracut
+"
 
 src_install() {
 	insinto /usr/share/plymouth/themes/schiefer
@@ -46,6 +50,8 @@ pkg_postinst() {
 	elog "The kernel command line needs \"splash\" (and usually \"quiet\")."
 	elog "Back to a previous theme, for example: plymouth-set-default-theme -R bgrt"
 	elog "Colors: the system palette (System Settings > Colors & Themes > Schiefer > Login), after the next initramfs build"
+	elog "Plymouth 22 needs the script plugin display hotplug fix, otherwise a screen that"
+	elog "appears after start (DRM driver replacing simpledrm) stays blank, passphrase prompt included."
 }
 
 pkg_postrm() {
