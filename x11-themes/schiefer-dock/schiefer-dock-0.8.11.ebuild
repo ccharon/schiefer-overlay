@@ -9,14 +9,14 @@ SRC_URI="https://github.com/ccharon/kde-schiefer-theme/releases/download/v${PV}/
 HOMEPAGE="https://github.com/ccharon/kde-schiefer-theme"
 S="${WORKDIR}/schiefer-${PV}/dock"
 
-LICENSE="GPL-2+ LGPL-2+ LGPL-2.1+"
+LICENSE="GPL-2+ LGPL-2+ LGPL-2.1+ || ( GPL-2 GPL-3 )"
 SLOT="0"
 KEYWORDS="amd64 arm64"
 RESTRICT="test"
 
 # libplasma:6= triggers a rebuild when the Plasma ABI changes (the applets link against libplasma)
 DEPEND="
-	dev-qt/qtbase:6=[dbus,gui]
+	dev-qt/qtbase:6=[dbus,gui,widgets]
 	dev-qt/qtdeclarative:6
 	kde-frameworks/kconfig:6
 	kde-frameworks/kcoreaddons:6
