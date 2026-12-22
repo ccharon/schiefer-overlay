@@ -4,17 +4,17 @@ EAPI=8
 
 inherit cmake
 
-DESCRIPTION="Schiefer: global theme (splash, logout), lock screen, SDDM login, settings module, meta package"
-SRC_URI="https://github.com/ccharon/kde-schiefer-theme/releases/download/v${PV}/schiefer-${PV}.tar.xz"
+DESCRIPTION="Schiefer global theme, lock screen, SDDM login and settings module"
 HOMEPAGE="https://github.com/ccharon/kde-schiefer-theme"
+SRC_URI="https://github.com/ccharon/kde-schiefer-theme/releases/download/v${PV}/schiefer-${PV}.tar.xz"
 S="${WORKDIR}/schiefer-${PV}"
 CMAKE_USE_DIR="${S}/settings"
 
 LICENSE="GPL-2+ LGPL-2+ LGPL-2.1+"
 SLOT="0"
 KEYWORDS="amd64 arm64"
-RESTRICT="test"
 IUSE="+backdrop +dock +kde +plymouth +themes"
+RESTRICT="test"
 
 DEPEND="
 	dev-qt/qtbase:6=[dbus,gui]
@@ -93,12 +93,13 @@ pkg_postrm() {
 	if [[ -z ${REPLACED_BY_VERSION} ]]; then
 		# written by the KAuth helper of the settings module
 		rm -f "${EROOT}"/usr/share/sddm/themes/schiefer/theme.conf.user "${EROOT}"/var/lib/schiefer/sddm-backdrop.png
+		rm -f "${EROOT}"/etc/schiefer/{palette,backdrop}
+		rmdir "${EROOT}"/etc/schiefer 2>/dev/null
 		rmdir "${EROOT}"/usr/share/sddm/themes/schiefer "${EROOT}"/var/lib/schiefer 2>/dev/null
 		if [[ -d ${EROOT}/usr/share/sddm/themes/schiefer ]]; then
 			elog "${EROOT}/usr/share/sddm/themes/schiefer still holds files (for example a background from the SDDM settings page)."
 		fi
 		elog "If SDDM used Schiefer, choose another theme ([Theme] Current= in /etc/sddm.conf.d)."
-		elog "/etc/schiefer holds the login screen palette and backdrop; remove it if no longer needed."
 		elog "If the Schiefer lock screen was turned on, each user still has a copy of the Plasma shell in"
 		elog "~/.local/share/plasma/shells/org.kde.plasma.desktop that overrides the system one. Remove it."
 		elog "If Firefox or Thunderbird were turned on in the Schiefer settings, their profiles keep chrome/schiefer,"
